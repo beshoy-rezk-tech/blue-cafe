@@ -1,0 +1,36 @@
+{
+  "name": "Blue Cafe",
+  "short_name": "Blue Cafe",
+  "description": "Experience the finest coffee and beverages in a cozy atmosphere",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#667eea",
+  "theme_color": "#4299e1",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["food", "lifestyle", "business"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMjQiIGZpbGw9InVybCgjZ3JhZGllbnQpIi8+CjxwYXRoIGQ9Ik02NCA0OEgxMjhWMTQ0SDY0VjQ4WiIgZmlsbD0id2hpdGUiLz4KPHN2ZyB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTMyIDhDMTguNzQ1IDggOCAxOC43NDUgOCAzMkM4IDQ1LjI1NSAxOC43NDUgNTYgMzIgNTZDNDUuMjU1IDU2IDU2IDQ1LjI1NSA1NiAzMkM1NiAxOC43NDUgNDUuMjU1IDggMzIgOFoiIGZpbGw9IiM0Mjk5ZTEiLz4KPHBhdGggZD0iTTQwIDI0QzQwIDI3LjMxMzcgMzcuMzEzNyAzMCAzNCAzMEMzMC42ODYzIDMwIDI4IDI3LjMxMzcgMjggMjRDMjggMjAuNjg2MyAzMC42ODYzIDE4IDM0IDE4QzM3LjMxMzcgMTggNDAgMjAuNjg2MyA0MCAyNFoiIGZpbGw9IndoaXRlIi8+Cjwvc3ZnPgo8ZGVmcz4KPGxpbmVhckdyYWRpZW50IGlkPSJncmFkaWVudCIgeDE9IjAiIHkxPSIwIiB4Mj0iMTkyIiB5Mj0iMTkyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiM2NjdlZWEiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNzY0YmEyIi8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPC9zdmc+",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDUxMiA1MTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iNjQiIGZpbGw9InVybCgjZ3JhZGllbnQpIi8+CjxwYXRoIGQ9Ik0xNzEgMTI4SDEzNDRWNDgwSDE3MVYxMjhaIiBmaWxsPSJ3aGl0ZSIvPgo8c3ZnIHdpZHRoPSIxNzEiIGhlaWdodD0iMTcxIiB2aWV3Qm94PSIwIDAgMTcxIDE3MSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTg1LjUgMjFDNDcuMjUgMjEgMTYgNTIuMjUgMTYgOTAuNUMxNiAxMjguNzUgNDcuMjUgMTYwIDg1LjUgMTYwQzEyMy43NSAxNjAgMTU1IDEyOC43NSAxNTUgOTAuNUMxNTUgNTIuMjUgMTIzLjc1IDIxIDg1LjUgMjFaIiBmaWxsPSIjNDI5OWUxIi8+CjxwYXRoIGQ9Ik0xMDcgNjBDMTA3IDY3LjM3NDkgMTAwLjM3NSA3NCA5MyA3NEM4NS42MjUgNzQgNzkgNjcuMzc0OSA3OSA2MEM3OSA1Mi42MjUgODUuNjI1IDQ2IDkzIDQ2QzEwMC4zNzUgNDYgMTA3IDUyLjYyNSAxMDcgNjBaIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZGllbnQiIHgxPSIwIiB5MT0iMCIgeDI9IjUxMiIgeTI9IjUxMiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjNjY3ZWVhIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzc2NGJhMiIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjwvc3ZnPg==",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Menu",
+      "short_name": "Menu",
+      "description": "View our drinks menu",
+      "url": "/drinks.html"
+    }
+  ]
+} 

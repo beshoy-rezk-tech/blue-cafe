@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blue - Cafe</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="description" content="Experience the finest coffee and beverages in a cozy atmosphere">
+    <meta name="theme-color" content="#4299e1">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Blue Cafe">
+    <meta name="msapplication-TileColor" content="#4299e1">
+    
+    <!-- PWA Manifest with cache busting -->
+    <link rel="manifest" href="/manifest.json?v=2">
+    
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Force cache clear script -->
+    <script>
+        // Check if we're in a supported environment
+        const protocol = window.location.protocol;
+        const hostname = window.location.hostname;
+        
+        if (protocol === 'file:') {
+            console.log('⚠️ PWA features require HTTPS or localhost server');
+            console.log('💡 To test PWA features, run a local server:');
+            console.log('   - Python: python -m http.server 8000');
+            console.log('   - Node.js: npx serve .');
+            console.log('   - VS Code: Live Server extension');
+            console.log('   Then visit: http://localhost:8000');
+        } else {
+            // Clear all caches on page load (only for supported protocols)
+            if ('caches' in window) {
+                caches.keys().then(cacheNames => {
+                    cacheNames.forEach(cacheName => {
+                        if (cacheName.includes('blue-cafe')) {
+                            caches.delete(cacheName);
+                            console.log('Cleared cache on load:', cacheName);
+                        }
+                    });
+                }).catch(error => {
+                    console.log('Failed to clear cache:', error);
+                });
+            }
+            
+            // Force service worker update (only for supported protocols)
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.getRegistrations().then(registrations => {
+                    registrations.forEach(registration => {
+                        registration.unregister();
+                        console.log('Unregistered old service worker');
+                    });
+                }).catch(error => {
+                    console.log('Failed to unregister service worker:', error);
+                });
+            }
+        }
+    </script>
+</head>
+<body>
+    <!-- Language Toggle -->
+    <div class="language-toggle">
+        <button class="lang-btn active" data-lang="en" data-en="EN" data-ar="EN">EN</button>
+        <button class="lang-btn" data-lang="ar" data-en="عربي" data-ar="عربي">عربي</button>
+    </div>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">☕</div>
+            <div class="loading-text" data-en="Blue Cafe" data-ar="كافيه بلو">Blue Cafe</div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="landing-container">
+        <div class="brand">
+            <h1 class="brand-name typing-effect" data-en="Blue" data-ar="بلو">Blue</h1>
+            <p class="brand-subtitle fade-in-delay" data-en="Cafe" data-ar="كافيه">Cafe</p>
+        </div>
+        <div class="landing-buttons">
+            <a href="drinks.html" class="landing-btn menu-btn">
+                <span class="btn-text" data-en="Menu" data-ar="القائمة">Menu</span>
+                <span class="btn-icon">🍹</span>
+            </a>
+            <div style="display: flex; gap: 2rem; justify-content: center; margin-top: 1rem;">
+                <a href="#" class="landing-btn circle social-btn" title="Facebook" data-tooltip-en="Follow us on Facebook" data-tooltip-ar="تابعنا على فيسبوك">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                    </svg>
+                </a>
+                <a href="#" class="landing-btn circle social-btn" title="Instagram" data-tooltip-en="Follow us on Instagram" data-tooltip-ar="تابعنا على انستغرام">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                </a>
+                <a href="#" class="landing-btn circle social-btn" title="Location" data-tooltip-en="Find our location" data-tooltip-ar="اعثر على موقعنا">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Elements -->
+    <div class="floating-elements">
+        <div class="floating-icon">☕</div>
+        <div class="floating-icon">🍰</div>
+        <div class="floating-icon">☕</div>
+        <div class="floating-icon">🍹</div>
+    </div>
+
+    <!-- Confetti Container -->
+    <div class="confetti-container"></div>
+
+    <!-- PWA Install Prompt -->
+    <div id="installPrompt" class="install-prompt" style="display: none;">
+        <div class="install-content">
+            <h3>Install Blue Cafe</h3>
+            <p>Add to your home screen for quick access</p>
+            <button id="installBtn" class="install-btn">Install</button>
+            <button id="dismissBtn" class="dismiss-btn">Not now</button>
+        </div>
+    </div>
+
+    <script src="micro-interactions.js"></script>
+    <script src="language-switcher.js"></script>
+    <script src="pwa.js"></script>
+</body>
+</html> 
